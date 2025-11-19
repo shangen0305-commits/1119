@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新竹美食互動地圖</title>
+
+<style>
+/* --- 版面基本設定 --- */
+body {
+    font-family: "Noto Sans TC", sans-serif;
+    margin: 0;
+    background: #fafafa;
+    color: #333;
+    line-height: 1.7;
+}
+
+/* --- Header 區塊 --- */
+header {
+    background: linear-gradient(135deg, #ff9248, #ff5e62);
+    padding: 50px 20px;
+    text-align: center;
+    color: white;
+}
+
+header h1 {
+    font-size: 2.4rem;
+    margin: 0;
+    letter-spacing: 2px;
+}
+
+/* --- StoryMap 區塊 --- */
+.section {
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: auto;
+}
+
+/* --- 純 CSS 手風琴互動 --- */
+.accordion {
+    border-top: 1px solid #ccc;
+}
+
+.accordion input {
+    display: none;
+}
+
+.accordion label {
+    display: block;
+    padding: 15px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: bold;
+    border-bottom: 1px solid #ddd;
+    transition: background 0.3s;
+}
+
+.accordion label:hover {
+    background: #f5f5f5;
+}
+
+.accordion .content {
+    max-height: 0;
+    overflow: hidden;
+    background: #fff;
+    transition: max-height 0.4s ease;
+    padding: 0 15px;
+}
+
+.accordion input:checked ~ .content {
+    max-height: 500px;
+    padding: 15px;
+}
+
+/* --- 滑鼠移入卡片效果 --- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+/* --- Footer --- */
+footer {
+    text-align: center;
+    color: #666;
+    padding: 30px 20px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>新竹必吃美食 × 互動故事地圖</h1>
+</header>
+
+<div class="section">
+
+    <h2>📍互動地圖：新竹美食故事 StoryMap</h2>
+    <p>以下為互動式故事地圖，帶你走訪新竹巷弄中的隱藏美味。</p>
+
+    <iframe src="https://uploads.knightlab.com/storymapjs/292b158573448a5b38936f761ff3ed9e/xin-zhu-shi-bao-cang-mei-shi-dian-jia/index.html" 
+            frameborder="0" width="100%" height="800"></iframe>
+
+</div>
+
+<div class="section">
+
+    <h2>🍴純 CSS 手風琴：新竹必吃亮點</h2>
+
+    <div class="accordion">
+
+        <input type="checkbox" id="item1">
+        <label for="item1">城隍包 — 西大發</label>
+        <div class="content">
+            西大發以「城隍包」爆紅，相傳老闆因城隍爺托夢啟發而研發。以老麵發酵、冷了也柔軟，
+            爆漿芝麻包、竹筍肉包與鮮肉包都是人氣招牌。
+        </div>
+
+        <input type="checkbox" id="item2">
+        <label for="item2">阿誠號 — 百年炒米粉</label>
+        <div class="content">
+            位於城隍廟內的百年老店，以粗米粉淋上滷肉與蒜泥醬汁聞名。
+            魷魚羹加入魚酥、白菜與冬菜，湯頭甘甜層次豐富。
+        </div>
+
+        <input type="checkbox" id="item3">
+        <label for="item3">新埔、北埔、內灣 — 客家風味</label>
+        <div class="content">
+            新埔板條Q彈順口、北埔紅糟鴨香氣濃厚，
+            內灣野薑花茶清香宜人，展現新竹多元客家飲食文化。
+        </div>
+
+    </div>
+</div>
+
+<div class="section">
+
+    <h2>✨滑鼠互動卡片：熱門美食精選</h2>
+
+    <div class="card-container">
+
+        <div class="card">
+            <h3>西大發 城隍包</h3>
+            <p>爆漿芝麻、鮮肉、竹筍包樣樣熱賣，堅持食材自製、品質穩定。</p>
+        </div>
+
+        <div class="card">
+            <h3>阿誠號 粗炒米粉</h3>
+            <p>百年老店香氣十足，滷肉與蒜泥醬提升整體風味。</p>
+        </div>
+
+        <div class="card">
+            <h3>北埔 紅糟鴨</h3>
+            <p>獨特的紅糟香氣，是客家庄最具代表性的特色料理之一。</p>
+        </div>
+
+        <div class="card">
+            <h3>內灣 野薑花茶</h3>
+            <p>清香自然、回甘柔和，是旅客最愛的在地小點。</p>
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2025 新竹美食地圖｜純 CSS 互動式網頁示範
+</footer>
+
+</body>
+</html>
